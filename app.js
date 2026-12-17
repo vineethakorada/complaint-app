@@ -134,6 +134,11 @@ app.use((err, req, res, next) => {
   console.error(err);
   fail(res, 400, err.message.startsWith('Only') ? err.message : err.code === 'LIMIT_FILE_SIZE' ? 'Each file must be under 5 MB.' : 'Something went wrong. Please try again.');
 });
-
-initDb().then(() => app.listen(config.port, '127.0.0.1', () => console.log(`Open http://localhost:${config.port}`)))
-  .catch(e => { console.error('Could not start:', e.message); process.exit(1); });
+initDb().then(() => {
+    app.listen(config.port, '0.0.0.0', () => {
+        console.log(`Server running on port ${config.port}`);
+    });
+}).catch(e => {
+    console.error('Could not start:', e);
+    process.exit(1);
+});
