@@ -1,0 +1,4 @@
+<%- include('head') %><form class="card" method="post" action="/complaints" enctype="multipart/form-data"><h2>New complaint</h2>
+<label>Title<input name="title" maxlength="150" required></label><label>What happened?<textarea name="description" rows="5" required></textarea></label>
+<label class="drop"><span id="names">Choose or drop images and documents (up to 5 files, 5 MB each)</span><input type="file" name="files" multiple accept=".png,.jpg,.jpeg,.pdf,.doc,.docx,.txt" onchange="document.getElementById('names').textContent=[...this.files].map(f=>f.name).join(', ')"></label>
+<p class="error"><%= error %></p><button class="btn">Submit complaint</button></form><%- include('foot') %>

@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Complaint Desk</title><link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css"></head><body>
+<% if (user) { %><div class="shell"><header><strong><a href="/">Complaint Desk</a></strong><span><%= user.name %><%= user.role === 'admin' ? ' (Admin)' : '' %></span>
+<form method="post" action="/logout"><button class="link">Sign out</button></form></header><% } %>

@@ -1,0 +1,5 @@
+<%- include('head') %><div class="top"><h2><%= user.role === 'admin' ? 'All complaints' : 'My complaints' %></h2><a class="btn" href="/new">New complaint</a></div>
+<nav class="tabs"><% ['All', ...STATUSES].forEach(s => { %><a href="/?status=<%= encodeURIComponent(s) %>" <%- filter === s ? 'aria-current="page"' : '' %>><%= s %> <b><%= all.filter(c => s === 'All' || c.status === s).length %></b></a><% }) %></nav>
+<form class="search"><input type="hidden" name="status" value="<%= filter %>"><input name="q" value="<%= search %>" aria-label="Search complaints" placeholder="Search by title, number, name or department"><button class="btn">Search</button></form>
+<ul class="list"><% items.forEach((c,i) => { %><li style="--i:<%= Math.min(i,8) %>"><a class="row <%= c.status.replace(' ','') %>" href="/complaints/<%= c.id %>"><span><strong><%= c.title %></strong><small>#<%= c.id %>, <%= c.user_name %>, <%= c.department || 'Not assigned yet' %></small></span><span class="badge"><%= c.status %></span></a></li><% }) %></ul>
+<% if (!items.length) { %><p class="empty">No complaints to show.</p><% } %><%- include('foot') %>

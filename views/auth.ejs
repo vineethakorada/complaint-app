@@ -1,0 +1,9 @@
+<%- include('head') %><main class="auth"><section class="hero"><h1>Every complaint gets a clear answer.</h1>
+<p>Report a problem, attach proof and follow it until it is fixed.</p>
+<ol class="demo"><% FLOW.forEach((s,i) => { %><li style="--i:<%= i %>"><%= s %></li><% }) %></ol></section>
+<form class="panel" method="post" action="<%= isNew ? '/register' : '/login' %>"><h2><%= isNew ? 'Create your account' : 'Sign in' %></h2>
+<% if (isNew) { %><label>Full name<input name="name" maxlength="100" required></label><% } %>
+<label>Email<input name="email" type="email" maxlength="150" required></label>
+<label>Password<input name="password" type="password" minlength="6" required></label>
+<p role="status"><%= notice %></p><p class="error"><%= error %></p><button class="btn"><%= isNew ? 'Create account' : 'Sign in' %></button>
+<a class="link" href="<%= isNew ? '/login' : '/register' %>"><%= isNew ? 'I already have an account' : 'Create a new account' %></a></form></main><%- include('foot') %>
